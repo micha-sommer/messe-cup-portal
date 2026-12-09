@@ -21,8 +21,14 @@
         <td colspan="4"></td>
     </tr>
     <tr>
-        <td style="width: 60%" colspan="2">{{ registration.club }}
-            <br>{{ registration.firstName }} {{ registration.lastName }}</td>
+        <td style="width: 60%" colspan="2">
+            {%- if registration.invoiceAddress|trim is not empty -%}
+                {{ registration.invoiceAddress|trim|nl2br }}
+            {%- else -%}
+                {{ registration.club }}
+                <br>{{ registration.firstName }} {{ registration.lastName }}
+            {%- endif -%}
+        </td>
         <td style="width: 40%" colspan="2">
             Erfurter Judo-Club e.V.<br>
             In der Lutsche 10<br>

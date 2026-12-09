@@ -124,6 +124,8 @@ registration:
     first-name: 'First name'
     last-name: 'Last name'
     telephone: Telephone
+    invoice-address: 'Billing address'
+    invoice-address-help: 'Optional. If filled in, this address is shown on the invoice instead of the club and contact person.'
   edit:
     title: 'Edit Contact Information'
     description: 'Edit your contact information. The email address cannot be changed. If you really need to, please contact us.'

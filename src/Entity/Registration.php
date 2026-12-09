@@ -6,6 +6,7 @@ use App\Repository\RegistrationRepository;
 use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -52,6 +53,9 @@ class Registration implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $state = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $invoiceAddress = null;
 
     #[ORM\OneToMany(
         mappedBy: 'registration',
@@ -244,6 +248,19 @@ class Registration implements UserInterface, PasswordAuthenticatedUserInterface
     public function setState(?string $state): self
     {
         $this->state = $state;
+
+        return $this;
+    }
+
+    public function getInvoiceAddress(): ?string
+    {
+        return $this->invoiceAddress;
+    }
+
+    public function setInvoiceAddress(?string $invoiceAddress): self
+    {
+        $invoiceAddress = $invoiceAddress === null ? null : trim($invoiceAddress);
+        $this->invoiceAddress = $invoiceAddress === '' ? null : $invoiceAddress;
 
         return $this;
     }
