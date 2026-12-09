@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use TCPDF;
 
@@ -29,9 +29,10 @@ class InvoiceController extends AbstractController
 
         $pdf = $this->getInvoicePDF($registration);
 
-        $pdf->Output('Rechnung.pdf');
-
-        return new Response(200);
+        return new Response($pdf->Output('Rechnung.pdf', 'S'), Response::HTTP_OK, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="Rechnung.pdf"',
+        ]);
     }
 
     private function getInvoicePDF(Registration $registration): TCPDF
