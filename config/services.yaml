@@ -6,7 +6,7 @@
 parameters:
     app.supported_locales: 'de|en'
     app.is_active: true
-    app.year: 2026
+    app.year: 2027
     app.limit.messe: 500
     app.limit.ega: 350
 
