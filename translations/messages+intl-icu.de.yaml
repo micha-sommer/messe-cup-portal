@@ -124,6 +124,8 @@ registration:
     first-name: Vorname
     last-name: Nachname
     telephone: Telefon
+    invoice-address: Rechnungsadresse
+    invoice-address-help: 'Optional. Wenn ausgefüllt, wird diese Adresse auf der Rechnung anstelle von Verein und Ansprechpartner angezeigt.'
   edit:
     title: 'Kontaktdaten bearbeiten'
     description: 'Trage hier deine Kontaktdaten ein. Deine Email-Adresse kannst du leider nicht ändern. Wenn du dies wirklich brauchst, kontaktiere uns.'
