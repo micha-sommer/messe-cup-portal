@@ -6,11 +6,11 @@ twig:
       '%kernel.project_dir%/public/images': images
 
     globals:
-        year: 2026
-        messe_count: 27
-        ega_count: 32
-        deadline: 'May 17, 2026 23:59'
-        endDate: 'May 23, 2026 23:59'
+        year: 2027
+        messe_count: 28
+        ega_count: 33
+        deadline: 'May 9, 2027 23:59'
+        endDate: 'May 15, 2027 23:59'
         limit_service: '@App\Service\LimitService'
         limit_messe: '%app.limit.messe%'
         limit_ega: '%app.limit.ega%'
