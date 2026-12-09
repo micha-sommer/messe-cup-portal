@@ -4,13 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Registration portal for the annual judo tournaments "Messe-Cup" (older age class) and "EGA-Pokal" (younger age class) run by Erfurter Judo-Club e.V. Clubs register an account, enter their contestants per cup and gender, and receive an invoice (PDF via TCPDF, also sent by email). Symfony 6.2, PHP >= 8.1, Doctrine ORM with MySQL, Twig with Bootstrap 5. The UI is bilingual (de/en).
+Registration portal for the annual judo tournaments "Messe-Cup" (older age class) and "EGA-Pokal" (younger age class) run by Erfurter Judo-Club e.V. Clubs register an account, enter their contestants per cup and gender, and receive an invoice (PDF via TCPDF, also sent by email). Symfony 6.4 LTS, PHP >= 8.1, Doctrine ORM with MySQL, Twig with Bootstrap 5. The UI is bilingual (de/en).
 
 ## Commands
 
-PHP and Composer are not installed in this sandbox.
-
 ```bash
+docker compose up -d                               # start MySQL
 composer install                                   # install deps (vendor/ is gitignored)
 symfony server:start                               # or: php -S localhost:8000 -t public
 php bin/console doctrine:migrations:migrate        # apply migrations
@@ -20,7 +19,9 @@ php bin/console debug:router
 php bin/phpunit                                    # tests/ contains only bootstrap.php, no tests exist yet
 ```
 
-The database is MySQL; migrations in `migrations/` contain MySQL-specific SQL. The committed `.env` still has the Symfony-recipe PostgreSQL default for `DATABASE_URL` and no local DB is set up, so to run locally you need a MySQL instance and a `.env.local` with e.g. `DATABASE_URL="mysql://user:pass@127.0.0.1:3306/messe?serverVersion=8&charset=utf8mb4"` (`.env.local` is gitignored). Mail goes through `MAILER_DSN`.
+The database is MySQL (migrations in `migrations/` contain MySQL-specific SQL). Start it with `docker compose up -d`, which runs the `database` service from `compose.yaml` on port 3306. `DATABASE_URL` in `.env` matches that container. The Symfony CLI also detects the service and injects `DATABASE_URL` on its own when you run `symfony server:start` / `symfony console`. Put machine-specific overrides in `.env.local` (gitignored). Mail goes through `MAILER_DSN`.
+
+`composer.json` sets `config.platform.php` to 8.1.31, so `composer update` only resolves versions that also run on the production minimum (PHP 8.1). Keep it that way unless the server's PHP version is raised. Mappings and routes use PHP attributes only (`doctrine/annotations` was removed), so import `Symfony\Component\Routing\Attribute\Route`, not `Annotation\Route`.
 
 ## Architecture
 
